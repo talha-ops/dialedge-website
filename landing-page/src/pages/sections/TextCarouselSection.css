@@ -1,0 +1,79 @@
+.text-carousel-section {
+  width: 100%;
+  background: linear-gradient(90deg, #300808 0%, #640A0C 50%, #640A0C 100%);
+  padding: 24px 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.carousel-container {
+  width: 100%;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.carousel-container.animate-carousel {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.carousel-track {
+  display: flex;
+  width: fit-content;
+  animation: scroll-right-to-left 30s linear infinite;
+}
+
+.carousel-content {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  white-space: nowrap;
+  padding: 0 24px;
+}
+
+.carousel-item {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+@keyframes scroll-right-to-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .text-carousel-section {
+    padding: 20px 0;
+  }
+  
+  .carousel-content {
+    gap: 32px;
+    padding: 0 16px;
+  }
+  
+  .carousel-item {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-content {
+    gap: 24px;
+  }
+  
+  .carousel-item {
+    font-size: 14px;
+  }
+}
+
+

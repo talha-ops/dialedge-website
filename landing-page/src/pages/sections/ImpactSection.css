@@ -1,0 +1,284 @@
+.impact-section {
+  padding: 80px 20px;
+  background-color: #ffffff;
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  clear: both;
+}
+
+.impact-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.impact-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  line-height: 1.2;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  opacity: 0;
+  transform: translateY(-30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.impact-title.animate-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.impact-title-black {
+  color: #000000;
+}
+
+.impact-title-red {
+  color: #640A0C;
+}
+
+.impact-subtitle {
+  font-size: 16px;
+  color: #000000;
+  text-align: center;
+  margin-bottom: 48px;
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out 0.2s, transform 0.8s ease-out 0.2s;
+}
+
+.impact-subtitle.animate-subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.impact-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.impact-stat-card {
+  text-align: center;
+  padding: 24px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.impact-stat-card.animate-stat {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.impact-stat-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 8px;
+  line-height: 1.2;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+.impact-stat-label {
+  font-size: 14px;
+  color: #64748b;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+.impact-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.impact-feature-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 40px 32px;
+  box-shadow: -4px 7px 18px 0px #0000001A, -16px 28px 32px 0px #00000017, -35px 63px 43px 0px #0000000D, -63px 112px 51px 0px #00000003, -98px 174px 56px 0px #00000000;
+  cursor: pointer;
+  position: relative;
+  border: 1px solid rgba(229, 231, 235, 0.5);
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  will-change: transform, opacity;
+}
+
+.impact-feature-card.animate-feature {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* After animation completes, switch to hover transitions */
+.impact-feature-card.animate-feature {
+  will-change: auto;
+}
+
+/* Set hover transitions - this will apply after animation transition completes */
+.impact-feature-card.animate-feature:hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.impact-feature-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: -4px 7px 18px 0px #0000001A, -16px 28px 32px 0px #00000017, -35px 63px 43px 0px #0000000D, -63px 112px 51px 0px #00000003, -98px 174px 56px 0px #00000000;
+  border-color: #640A0C;
+  background-color: #640A0C;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease !important;
+}
+
+.impact-feature-card:hover .impact-feature-title {
+  color: #ffffff;
+}
+
+.impact-feature-card:hover .impact-feature-description {
+  color: #ffffff;
+}
+
+.impact-feature-card:hover .icon-red {
+  color: #ffffff;
+}
+
+.icon-red {
+  color: #640A0C;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: color 0.3s ease;
+}
+
+.impact-feature-icon {
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.impact-feature-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #640A0C;
+  margin-bottom: 8px;
+  line-height: 1.3;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  transition: color 0.3s ease;
+}
+
+.impact-feature-description {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  transition: color 0.3s ease;
+}
+
+/* Impact Responsive Design */
+@media (max-width: 968px) {
+  .impact-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .impact-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .impact-title {
+    font-size: 32px;
+  }
+  
+  .impact-stat-value {
+    font-size: 32px;
+  }
+  
+  .impact-feature-card {
+    min-height: 190px;
+    padding: 36px 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .impact-section {
+    padding: 60px 16px;
+  }
+  
+  .impact-container {
+    padding: 0 16px;
+  }
+  
+  .impact-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  
+  .impact-features-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .impact-title {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  
+  .impact-subtitle {
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+  
+  .impact-stat-value {
+    font-size: 28px;
+  }
+  
+  .impact-stat-label {
+    font-size: 12px;
+  }
+  
+  .impact-feature-card {
+    padding: 32px 24px;
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .impact-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .impact-title {
+    font-size: 24px;
+  }
+  
+  .impact-feature-title {
+    font-size: 18px;
+  }
+  
+  .impact-feature-description {
+    font-size: 13px;
+  }
+  
+  .impact-feature-card {
+    min-height: 170px;
+  }
+  
+  .impact-stat-value {
+    font-size: 24px;
+  }
+}
+

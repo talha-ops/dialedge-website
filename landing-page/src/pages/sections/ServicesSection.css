@@ -1,0 +1,278 @@
+:root{
+  --maroon: #6e0d0f;
+  --text-black: #0b0b0b;
+  --card-shadow: rgba(0,0,0,0.12);
+  --box-shadow: rgba(0,0,0,0.16);
+  --radius: 22px;
+  --max-width: 1200px;
+  font-family: "Inter";
+}
+
+*{box-sizing:border-box;}
+body { margin:0; }
+
+.services-section{
+  padding: 80px 20px;
+  background-color: #ffffff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.container{
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 100px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  position: relative;
+  gap: 60px;
+}
+
+/* LEFT BOX */
+.left-box {
+  background: var(--maroon);
+  color: #fff;
+  padding: 50px 80px 100px 50px;/* Adjusted for better laptop sizing */
+  border-radius: var(--radius);
+  position: relative;
+  /* Using SVG clip-path for rounded corners at positions 3, 4, and 5 */
+  clip-path: url(#redCardClip);
+  box-shadow: 0 18px 40px var(--box-shadow);
+  height: auto;
+
+  /* ADDED TO MAKE CUTOUT CARD VISIBLE */
+  overflow: visible;
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.left-box.animate-left {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* CUTOUT CARD (INBOUND) */
+.cutout-card {
+  position: absolute;
+  bottom: 95px; /* keep previous position */
+  left: 350px;    /* adjust to align visually with left-box */
+  z-index: 20;
+  width: 260px;
+
+  background: #fff;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: -4px 7px 18px 0px #0000001A, -16px 28px 32px 0px #00000017, -35px 63px 43px 0px #0000000D, -63px 112px 51px 0px #00000003, -98px 174px 56px 0px #00000000;
+  border: 1px solid rgba(200,200,210,0.25);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out 0.3s, transform 0.8s ease-out 0.3s;
+}
+
+.cutout-card.animate-cutout {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+.cutout-card h3 {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--maroon);
+  margin: 0 0 8px 0;
+}
+
+.cutout-card p {
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0;
+  color: #000; /* make sure text is visible */
+}
+
+.left-heading {
+  font-size: 36px;
+  font-weight: 800;
+  margin: 0 0 20px 0;
+  line-height: 1.2;
+}
+
+.left-text {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 30px 0;
+  opacity: 0.9;
+}
+
+.discover-btn {
+  background: #ffffff;
+  color: var(--maroon);
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Inter", sans-serif;
+}
+
+.discover-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* RIGHT SIDE CONTENT */
+.right-content{
+  padding-top: 20px;
+  position: relative;
+}
+
+.grow-text{
+  font-size: 13px;
+  font-weight: bold;
+  margin: 0 0 10px 0;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.8s ease-out 0.2s, transform 0.8s ease-out 0.2s;
+}
+
+.grow-text.animate-grow {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.right-title{
+  font-size: 48px;
+  margin: 0 0 25px 0;
+  font-weight: 900;
+  line-height: 1;
+  padding-bottom: 80px;
+  opacity: 0;
+  transform: translateY(-30px);
+  transition: opacity 0.8s ease-out 0.3s, transform 0.8s ease-out 0.3s;
+}
+
+.right-title.animate-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.highlight{ color: var(--maroon); }
+
+/* RIGHT SIDE CARDS */
+.right-cards{
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+/* SERVICE CARD STYLE */
+.service-card{
+  background: #fff;
+  padding: 22px;
+  border-radius: 16px;
+  width: 260px;
+  box-shadow: -4px 7px 18px 0px #0000001A, -16px 28px 32px 0px #00000017, -35px 63px 43px 0px #0000000D, -63px 112px 51px 0px #00000003, -98px 174px 56px 0px #00000000;
+  border: 1px solid rgba(200,200,210,0.25);
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.service-card.animate-card {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.service-card h3{
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--maroon);
+  margin: 0 0 8px 0;
+}
+
+.service-card p{
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* RESPONSIVE */
+@media (max-width: 968px){
+  .services-section{
+    padding: 60px 20px;
+  }
+
+  .container{
+    padding: 0 20px;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .left-box {
+    padding: 40px 50px 80px 40px;
+  }
+
+  .cutout-card{
+    position: static;
+    margin-top: 20px;
+  }
+
+  .right-cards{
+    margin-top: 20px;
+  }
+
+  .right-title{
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 640px){
+  .services-section{
+    padding: 60px 16px;
+  }
+
+  .container{
+    padding: 0 16px;
+    gap: 32px;
+  }
+
+  .left-box {
+    padding: 32px 32px 60px 32px;
+  }
+
+  .right-title{
+    font-size: 36px;
+  }
+
+  .service-card{
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px){
+  .services-section{
+    padding: 40px 16px;
+  }
+
+  .right-title{ 
+    font-size: 32px; 
+  }
+  
+  .left-heading{ 
+    font-size: 28px; 
+  }
+  
+  .service-card{ 
+    width: 100%; 
+    padding: 20px;
+  }
+
+  .left-box {
+    padding: 28px 24px 50px 24px;
+  }
+}

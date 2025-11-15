@@ -1,0 +1,257 @@
+.cta-section {
+  padding: 80px 20px;
+  background-color: #ffffff;
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  clear: both;
+}
+
+.cta-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.cta-banner {
+  background: linear-gradient(87.14deg, rgba(100, 10, 12, 0.93) 7.5%, #300808 88.04%);
+  border-radius: 16px;
+  padding: 60px 80px;
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.cta-banner.animate-banner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cta-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.cta-heading {
+  font-size: 36px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 16px;
+  line-height: 1.2;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+.cta-subtext {
+  font-size: 16px;
+  color: #ffffff;
+  margin-bottom: 32px;
+  line-height: 1.6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+.cta-button {
+  background-color: #ffffff;
+  color: #000000;
+  border: none;
+  padding: 14px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+.cta-button:hover {
+  background-color: #f3f4f6;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cta-profile-left {
+  position: absolute;
+  left: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.cta-profile-right-top {
+  position: absolute;
+  right: 40px;
+  top: 30%;
+  z-index: 1;
+}
+
+.cta-profile-right-bottom {
+  position: absolute;
+  right: 60px;
+  bottom: 40px;
+  z-index: 1;
+}
+
+.cta-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.avatar-initial {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .cta-section {
+    padding: 60px 20px;
+  }
+  
+  .cta-banner {
+    padding: 50px 60px;
+    min-height: 280px;
+  }
+  
+  .cta-heading {
+    font-size: 32px;
+  }
+  
+  .cta-profile-left {
+    left: 30px;
+  }
+  
+  .cta-profile-right-top {
+    right: 30px;
+    top: 25%;
+  }
+  
+  .cta-profile-right-bottom {
+    right: 40px;
+    bottom: 30px;
+  }
+  
+  .cta-avatar {
+    width: 56px;
+    height: 56px;
+  }
+  
+  .avatar-initial {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cta-section {
+    padding: 60px 16px;
+  }
+  
+  .cta-container {
+    padding: 0 16px;
+  }
+  
+  .cta-banner {
+    padding: 40px 32px;
+    min-height: 320px;
+  }
+  
+  .cta-heading {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+  
+  .cta-subtext {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+  
+  .cta-button {
+    padding: 12px 28px;
+    font-size: 14px;
+  }
+  
+  .cta-profile-left {
+    left: 20px;
+    top: 20%;
+  }
+  
+  .cta-profile-right-top {
+    right: 20px;
+    top: 15%;
+  }
+  
+  .cta-profile-right-bottom {
+    right: 24px;
+    bottom: 20px;
+  }
+  
+  .cta-avatar {
+    width: 48px;
+    height: 48px;
+    border-width: 2px;
+  }
+  
+  .avatar-initial {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cta-banner {
+    padding: 32px 24px;
+    min-height: 300px;
+  }
+  
+  .cta-heading {
+    font-size: 24px;
+  }
+  
+  .cta-subtext {
+    font-size: 13px;
+  }
+  
+  .cta-button {
+    padding: 10px 24px;
+    font-size: 13px;
+  }
+  
+  .cta-profile-left {
+    left: 16px;
+    top: 15%;
+  }
+  
+  .cta-profile-right-top {
+    right: 16px;
+    top: 10%;
+  }
+  
+  .cta-profile-right-bottom {
+    right: 20px;
+    bottom: 16px;
+  }
+  
+  .cta-avatar {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .avatar-initial {
+    font-size: 16px;
+  }
+}
+

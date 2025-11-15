@@ -1,0 +1,510 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container keeps the same aspect ratio as the background image */
+.hero-bg-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;        /* optional */
+  aspect-ratio: 16 / 9;     /* match your background image ratio */
+  margin: 0 auto;
+}
+
+/* Background image: fully visible */
+.hero-bg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;      /* fully visible */
+  object-position: center top;
+  z-index: 0;
+}
+
+/* Ribbon: positioned relative to background image */
+.hero-ribbon {
+  position: absolute;
+  top: 0;       /* stick to top of bg */
+  left: 50%;    /* adjust horizontal position as needed */
+  height: 100%; /* full height of background */
+  width: auto;  /* auto to keep aspect ratio */
+  z-index: 10;
+}
+
+/* Hero content: centered over background */
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Upper Sphere styling */
+.sphere.upper {
+  position: absolute;
+  z-index: 5;           /* beneath the ribbon */
+  width: 180px;         /* specific size for upper sphere */
+  height: 230px;
+  top: 15%;             /* vertical position beneath ribbon */
+  right: 180px;         /* initial position */
+  transition: transform 1s ease-out;
+}
+
+/* Lower Sphere styling */
+.sphere.lower {
+  position: absolute;
+  z-index: 5;           /* beneath the ribbon */
+  width: 230px;         /* specific size for lower sphere */
+  height: 230px;
+  bottom: 0%;           /* vertical position beneath ribbon */
+  left: 650px;          /* initial position */
+  transition: transform 1s ease-out;
+}
+
+/* Animation triggers */
+.sphere.upper.animate {
+  transform: translateX(-200px); /* moves left into view */
+}
+
+.sphere.lower.animate {
+  transform: translateX(200px);  /* moves right into view */
+}
+/* Responsive adjustments for hero text only */
+/* Keep laptop positions for screens 800px and above */
+@media (max-width: 1024px) and (min-width: 800px) {
+  .sphere.upper {
+    width: 120px;
+    height: 150px;
+    top: 15%;
+    right: 80px;
+    transform: translateX(-200px);
+  }
+
+  .sphere.lower {
+    width: 150px;
+    height: 150px;
+    bottom: 0%;
+    left: 450px;
+    transform: translateX(200px);
+  }
+}
+
+/* Phone image */
+.phone-image {
+  position: absolute;
+  top: -300px; /* start above the screen */
+  right: 50%; /* adjust based on your design */
+  transform: translateX(200px);
+  width: 180px;
+  height: auto;
+  z-index: 12; /* above spheres, below ribbon */
+  transition: all 1.2s ease-out;
+}
+
+/* After animation triggers */
+.phone-image.animate {
+  top: 22%;               /* final fixed position */
+  transform: translateX(200px); /* stable offset */
+}
+
+.phone-image.animate {
+  animation: floatPhone 4s ease-in-out infinite;
+}
+
+@keyframes floatPhone {
+  0% { transform: translateX(200px) translateY(0); }
+  50% { transform: translateX(200px) translateY(15px); }
+  100% { transform: translateX(200px) translateY(0); }
+}
+/* Mobile Small */
+@media (max-width: 480px) {
+  .phone-image {
+    width: 80px;
+    right: 30%;
+    top: -200px;
+  }
+  .phone-image.animate {
+    top: 18%;
+  }
+}
+
+/* Tablet */
+@media (min-width: 481px) and (max-width: 800px) {
+  .phone-image {
+    width: 120px;
+    right: 40%;
+  }
+  .phone-image.animate {
+    top: 20%;
+  }
+}
+
+/* Laptop */
+@media (min-width: 801px) and (max-width: 2000px) {
+  .phone-image {
+    width: 250px;
+    right: 35%;
+   
+  }
+   .phone-image.animate {
+    top: 0%;
+  }
+}
+
+
+
+
+/* ===== Responsive Spheres ===== */
+
+/* Mobile Small (≤360px) */
+@media (max-width: 360px) {
+  .sphere.upper {
+    width: 35px;
+    height: 45px;
+    top: 12%;
+    right: -120px;
+    transform: translateX(-5px);
+  }
+  .sphere.lower {
+    width: 40px;
+    height: 50px;
+    bottom: 0%;
+    left: -10px;
+    transform: translateX(10px);
+  }
+}
+
+/* Mobile Medium (361px – 480px) */
+@media (min-width: 361px) and (max-width: 480px) {
+  .sphere.upper {
+    width: 48px;
+    height: 68px;
+    top: 14%;
+    right: -98px;
+    transform: translateX(-90px);
+  }
+  .sphere.lower {
+    width: 60px;
+    height: 70px;
+    bottom: 0%;
+    left: 30px;
+    transform: translateX(90px);
+  }
+}
+
+/* Mobile Large (481px – 600px) */
+@media (min-width: 425px) and (max-width: 600px) {
+  .sphere.upper {
+    width: 70px;
+    height: 80px;
+    top: 14%;
+    right: -85px;
+    transform: translateX(-120px);
+  }
+  .sphere.lower {
+    width: 80px;
+    height: 80px;
+    bottom: 0%;
+    left: 60px;
+    transform: translateX(120px);
+  }
+}
+
+/* Tablet (601px – 760px) */
+@media (min-width: 601px) and (max-width: 800px) {
+  .sphere.upper {
+    width: 110px;
+    height: 140px;
+    top: 15%;
+    right: 20px;
+    transform: translateX(-160px);
+  }
+  .sphere.lower {
+    width: 150px;
+    height: 150px;
+    bottom: 0%;
+    left: 305px;
+    transform: translateX(160px);
+  }
+}
+
+/* Laptop (801px – 1024px) */
+@media (min-width: 801px) and (max-width: 1200px) {
+  .sphere.upper {
+    width: 150px;
+    height: 200px;
+    top: 12%;
+    right: 95px;
+    
+  }
+  .sphere.lower {
+    width: 200px;
+    height: 200px;
+    bottom: 0%;
+    left: 480px;
+    
+  }
+}
+
+/* Laptop Large (1201px – 1440px) */
+@media (min-width: 1201px) and (max-width: 1600px) {
+  .sphere.upper {
+    width: 200px;
+    height: 250px;
+    top: 15%;
+    right: 180px;
+    
+  }
+  .sphere.lower {
+    width: 250px;
+    height: 250px;
+    bottom: 0%;
+    left: 650px;
+    
+  }
+}
+
+/* 4K Screens (1601px and above) */
+@media (min-width: 1601px) {
+  .sphere.upper {
+    width: 200px;
+    height: 230px;
+    top: 15%;
+    right: 180px;
+    transform: translateX(-250px);
+  }
+  .sphere.lower {
+    width: 250px;
+    height: 250px;
+    bottom: 0%;
+    left: 650px;
+    transform: translateX(250px);
+  }
+}
+
+
+@media (max-width: 1024px) {
+  .hero-content h1 { font-size: 36px; }
+  .hero-content p { font-size: 16px; }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 { font-size: 28px; }
+  .hero-content p { font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 { font-size: 22px; }
+  .hero-content p { font-size: 12px; }
+}
+
+/* -----------------------
+   NAVBAR (top overlay)
+   ----------------------- */
+.hero-nav {
+  position: absolute;
+  top: 18px;
+  left: 24px;
+  right: 24px;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+/* left side (brand + nav links) */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* little rounded pill for the left-most "Home" look */
+.brand-pill {
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* main nav links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+.nav-links li {
+  color: rgba(255,255,255,0.95);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+/* right side: search + signup */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* search pill */
+.search-pill {
+  background: rgba(255,255,255,0.06);
+  padding: 6px 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  min-width: 160px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+.search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 13px;
+  width: 100%;
+}
+
+/* sign up button */
+.signup-btn {
+  background: #fff;
+  color: #6e0d0f; /* maroon-ish */
+  border: none;
+  padding: 8px 14px;
+  border-radius: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+}
+
+/* -----------------------
+   HERO: left-aligned title + CTA
+   ----------------------- */
+.hero-content--left {
+  position: absolute; /* keeps same stacking as before */
+  top: 18%;
+  left: 12%;
+  transform: translate(0, 0); /* override original center translate */
+  text-align: left;
+  z-index: 20;
+  color: #fff;
+  max-width: 560px;
+  padding: 12px;
+}
+
+/* Title styling to match screenshot */
+.hero-content--left h1 {
+  font-size: 56px;
+  line-height: 1.02;
+  margin: 0 0 18px 0;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: #f5eaea; /* soft white */
+}
+
+/* CTA row with button + decorative pill */
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* primary CTA */
+.cta-btn {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.12);
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+/* subtle filled pill under CTA like in design */
+.cta-deco {
+  width: 280px;
+  height: 44px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+}
+
+/* responsive adjustments so text scales down nicely */
+@media (max-width: 1024px) {
+  .hero-content--left h1 { font-size: 44px; }
+  .cta-deco { width: 220px; height: 40px; }
+}
+
+@media (max-width: 768px) {
+  .hero-nav { top: 12px; left: 12px; right: 12px; }
+  .hero-content--left { left: 5%; top: 16%; max-width: 420px; }
+  .hero-content--left h1 { font-size: 34px; }
+  .cta-deco { display: none; } /* hide decorative pill on small screens */
+}
+
+@media (max-width: 480px) {
+  .hero-content--left { top: 12%; left: 4%; max-width: 320px; }
+  .hero-content--left h1 { font-size: 26px; }
+  .cta-btn { padding: 10px 14px; font-size: 14px; }
+  .search-pill { min-width: 100px; }
+  .nav-links { display: none; } /* hide links on very small screens */
+}
+
+@media (max-width: 1024px) {
+  .hero-nav {
+    padding: 10px 20px;
+    gap: 10px;
+  }
+
+  .nav-links li {
+    font-size: 14px;
+    padding: 4px 10px;
+  }
+
+  .search-pill {
+    width: 130px;
+    height: 36px;
+  }
+
+  .search-input {
+    font-size: 14px;
+  }
+
+  .signup-btn {
+    padding: 8px 18px;
+    font-size: 14px;
+  }
+}
